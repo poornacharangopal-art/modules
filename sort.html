@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function func(){
+            var list=document.getElementById("class1");
+            var array=Array.from(list.children);
+            array.sort((a,b)=>{
+                return a.innerText.localeCompare(b.innerText);
+            });
+            array.forEach((item)=>{
+                list.appendChild(item);
+            })
+        }
+        function func1(){
+            var table=document.querySelector("table");
+            var rows =Array.from(document.getElementsByClassName("class2"));
+            rows.sort((a,b)=>{
+                let A=a.cells[0].innerText.toLowerCase();
+                let B=b.cells[0].innerText.toLowerCase();
+                return A.localeCompare(B);
+            });
+            rows.forEach((row)=>table.appendChild(row));
+            }
+            document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("search").addEventListener("keydown",(e)=>{
+                var list=document.getElementById("class1");
+                let songs=Array.from(list.children);
+                let out=document.createElement("ul");
+                if(e.key=="Enter"){
+                    e.preventDefault();
+                    let search=document.getElementById("search").value.toLowerCase();
+                    let result=songs.filter((song)=>{
+                        return song.innerText.toLowerCase().includes(search);
+                    });
+                    result.forEach((song)=>{
+                        let li=document.createElement("li");
+                        li.innerText=song.innerText;
+                        out.appendChild(li);
+                    }
+                )
+                }
+                document.body.appendChild(out);
+            });
+        });
+    </script>
+    <style>
+        table,th,td{
+            border:3px solid black;
+            border-collapse: collapse;
+            border-radius: 5px;
+            padding-left: 2px;
+        }
+    </style>
+</head>
+<body>
+    <button onclick="func()">sort</button>
+    <ul id="class1">
+        <li>Ayaa sher</li>
+        <li>gali valuga</li>
+        <li>chutamalee</li>
+        <li>believer</li>
+        <li>shape of you</li>
+        <li>kalyani</li>
+        <li>ajaa raja</li>
+        <li>samajavargamana</li>
+    </ul>
+    <table class="table">
+        <tr>
+        <th >Name
+            <button onclick="func1()"><img src="data:image/png;base64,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" width="20px"></button>
+        </th>
+        <th>
+            age
+        </th>
+        <th>
+            course
+        </th>
+        </tr>
+        <tr class="class2">
+            <td>vijay</td>
+            <td>25</td>
+            <td>Computer Science</td>
+        </tr>
+        <tr class="class2">
+            <td>ajith</td>
+            <td>30</td>
+            <td>Mathematics</td>
+        </tr>
+        <tr class="class2">
+            <td>surya</td>
+            <td>28</td>
+            <td>Physics</td>
+        </tr>
+        <tr class="class2">
+            <td>karthi</td>
+            <td>26</td>
+            <td>Chemistry</td>
+        </tr>
+    </table>
+    <div>
+        <form>
+            <input type="text" name="search" id="search" placeholder="search">
+        </form>
+    </div>
+</body>
+</html>

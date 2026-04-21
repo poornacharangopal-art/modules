@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #master{
+            width:100vw;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center; color:gold">ROCK🪨PAPER📄SISSORS</h1>
+    <div id="master">
+    <pre>
+        <img id="my" src="rock.jpg" style="width:100px">                                                                                   <img id="com" src="sissor.png" style="width:100px;">
+
+
+                      <button  style="border:50px solid black;text-align:centre;" value="1" onclick="func(this.value)"  class="button"><img src="rocks.png" width="50px"></button>        <button  style="border:50px solid black;text-align:centre;" value="2" onclick="func(this.value)"  class="button"><img src="paper.png" width="50px"></button>     <button  style="border:50px solid black;text-align:centre;" value="3" onclick="func(this.value)"  class="button"><img src="sissors.png" width="50px"></button>          
+
+
+    </pre>
+    </div>
+    <script>
+        function func(N){
+            var n=Number(N);
+            var x=Math.floor(Math.random()*3)+1;
+             if(x==n){
+                alert("tie");
+            }
+            else if(x==1&&n==2){
+                alert("you won the game");
+            }
+            else if(x==2&&n==3){
+                alert("you won the game");
+            }
+             else if(x==3&&n==1){
+                alert("you won the game");
+            }
+           
+            else{
+                alert("you lost the game")
+            }
+            if(n==1){
+                document.getElementById("my").src="rock.jpg";
+            }
+            else if(n==2)
+            {
+                document.getElementById("my").src="pa.png";
+            }
+            else if(n==3){
+                document.getElementById("my").src="s.jpeg";
+            }
+            if(x==1){
+                document.getElementById("com").src="r2.png";
+            }
+            else if(x==2){
+                document.getElementById("com").src="pa.png";
+
+            }
+            else if(x==3){
+                 document.getElementById("com").src="sissor.png";
+            }
+            
+        }
+    </script>
+    
+</body>
+</html>

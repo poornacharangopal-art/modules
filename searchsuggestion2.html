@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #suggestion li{
+            list-style: none;
+            padding: 5px;
+            cursor: pointer;
+        }
+        #suggestion li:hover{
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="search">
+    <div id="suggestion"></div>
+    <script>
+        let suggestionData=[];
+        let xhttp=new XMLHttpRequest();
+        xhttp.onload=function(){
+            let data=JSON.parse(this.responseText);
+            suggestionData=data.items;
+        }
+        xhttp.open("GET", "suggestion.json", true);
+        xhttp.send();
+        document.getElementById("search").addEventListener("keyup",function(){
+            let text=document.getElementById("search").value;
+            let suggestionbox=document.getElementById("suggestion");
+            if(text==""){
+                suggestionbox.innerHTML="";
+                return;
+            }
+            else{
+                let suggestions=suggestionData.filter(s=>{return s.toLowerCase().startsWith(text.toLowerCase());});
+                suggestionbox.innerHTML="<ul>";
+                suggestions.forEach(s=>{
+                    suggestionbox.innerHTML+="<li>"+s+"</li>";
+                });
+                suggestionbox.innerHTML+="</ul>";
+                let items=suggestionbox.getElementsByTagName("li");
+                Array.from(items).forEach(li=>{
+                    li.addEventListener("click",function(e){
+                        document.getElementById("search").value=e.target.textContent;
+                        suggestionbox.innerHTML="";
+                    });
+                })
+            }
+        });
+    </script>
+</body>
+</html>

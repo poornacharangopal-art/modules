@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #suggestion li{
+            list-style: none;
+            padding: 5px;
+            cursor: pointer;
+        }
+        #suggestion li:hover{
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="search">
+    <div id="suggestion"></div>
+    <script>
+        document.getElementById("search").addEventListener("keyup",function(){
+            let xhttp=new XMLHttpRequest();
+            xhttp.onload=function(){
+                let xml=this.responseXML;
+                let suggestions=Array.from(xml.getElementsByTagName("item"));
+                let suggestionTexts=suggestions.map(s=>s.textContent);
+                let search=document.getElementById("search").value;
+                if(search==""){
+                    document.getElementById("suggestion").innerHTML="";
+                    return;
+                }
+                let suggestion=suggestionTexts.filter(s=>s.toLowerCase().startsWith(search.toLowerCase()));
+                let suggestionBox=document.getElementById("suggestion");
+                suggestionBox.innerHTML=""; // Clear previous suggestions
+                suggestionBox.innerHTML+="<ul>";
+                suggestion.forEach(s=>{
+                    suggestionBox.innerHTML+="<li>"+s+"</li>";
+                });
+                suggestionBox.innerHTML+="</ul>";
+                 let items = suggestionBox.getElementsByTagName("li");
+
+                 Array.from(items).forEach(li => {
+                     li.addEventListener("click", function(e) {
+                      document.getElementById("search").value = e.target.textContent;
+                     suggestionBox.innerHTML = "";
+                      });
+});
+            };
+            xhttp.open("GET", "suggestions.xml", true);
+            xhttp.send();
+        });
+    </script>
+</body>
+</html>

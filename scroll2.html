@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #images{
+            border:3px solid white;
+            border-radius:5px;
+            width:100vw;
+            height:700px;
+            background-image: url('https://www.nitp.ac.in/independeceDayCelbHomePoster.webp');
+            background-size: contain;
+            background-repeat:no-repeat;
+            position:relative
+        }
+        #button1{
+            position:relative;
+            top:50%;
+            left:78%;
+        }
+        #button2{
+            position:relative;
+            top:50%;
+            left:-2%;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="images">
+        <button id="button1" onclick="scrollimage()">&rarr;</button>
+        <button id="button2" onclick="scrollimage2()">&larr;</button>
+    </div>
+    <script>
+        let images =[
+            'https://www.nitp.ac.in/independeceDayCelbHomePoster.webp',
+            'https://nitp-database-s3.s3.ap-south-1.amazonaws.com/MainEntrance.webp',
+            'https://nitp-database-s3.s3.ap-south-1.amazonaws.com/MainBuilding.webp',
+            'https://i.postimg.cc/h4mxzgKS/nit-patna-004.jpg',
+            'https://i.postimg.cc/fyY06783/nit-patna-005.jpg',
+
+        ];
+        function scrollimage(){
+            let div=document.getElementById("images");
+            let currentimage=getComputedStyle(div).backgroundImage;
+            let currentindex=images.findIndex(image=>{
+                return currentimage.includes(image);
+            });
+            let nextIndex=(currentindex+1)%images.length;
+            document.getElementById("images").style.backgroundImage=`url('${images[nextIndex]}')`;
+        }
+        function scrollimage2(){
+            let div=document.getElementById("images");
+            let currentimage=getComputedStyle(div).backgroundImage;
+            let cuurentindex=images.findIndex(image=>{
+                return currentimage.includes(image);
+            });
+            
+            let previousindex=(cuurentindex-1+images.length)%images.length;
+            document.getElementById("images").style.backgroundImage=`url('${images[previousindex]}')`;
+            }
+    </script>
+</body>
+</html>

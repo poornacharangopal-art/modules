@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <style>
+        #suggestion li{
+            list-style: none;
+            padding: 5px;
+            cursor: pointer;
+        }
+        #suggestion li:hover{
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+      <input type="text" id="search">
+    <div id="suggestion"></div>
+    <script>
+        document.getElementById("search").addEventListener("keyup",async function(){
+            document.getElementById("suggestion").innerHTML=""
+            let item=document.getElementById("search").value;
+            let response=await fetch("suggestion.json");
+            let data=await response.json();
+            let items=data.items;
+              if(item==""){
+                    document.getElementById("suggestion").innerHTML="";
+                    return;
+                }
+            let fruits=items.filter((fruit)=>{
+                return fruit.toLowerCase().startsWith(item);
+            });
+            document.getElementById("suggestion").innerHTML+="<ul>";
+            fruits.forEach((fruit)=>{
+                let li=document.createElement("li");
+                li.textContent=fruit;
+                li.onclick=function(){
+                    document.getElementById("search").value=li.textContent;
+                    document.getElementById("suggestion").innerHTML=" ";
+                }
+                document.getElementById("suggestion").appendChild(li);
+            });
+            document.getElementsById("suggestion").iinerHTML+="</ul>";
+
+        })
+    </script>
+    
+</body>
+</html>

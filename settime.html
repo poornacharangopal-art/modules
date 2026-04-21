@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p style="float:right;font-size:20px;" id="demo"></p><br><br>
+    <p style="font-size:20px;text-align: center;color:black;">BOOKING STATRS IN</p>
+    <p id="demo1" style="font-size:20px;text-align: center;color:black;"></p>
+    <button onclick="func()" id="b1" disabled>BOOK NOW</button>
+    <script>
+        setInterval(function(){
+        let date=new Date();
+        let hours=date.getHours();
+        let minutes=date.getMinutes();
+        let seconds=date.getSeconds();
+            document.getElementById("demo").innerHTML=hours+":"+minutes+":"+seconds;
+        }, 1000);
+         let date=new Date();
+        let hours1=date.getHours();
+        let minutes1=date.getMinutes();
+        let seconds1=date.getSeconds();
+        let s=hours1*3600+minutes1*60+seconds1;
+        let s1=13*3600+4*60+0;
+        let diff=s1-s;
+        let hour=diff/3600;
+         hour=Math.floor(hour);
+         let minute=(diff%3600)/60;
+         minute=Math.floor(minute);
+        let second=diff%60;
+        second=Math.floor(second);
+        setInterval(function(){
+            second--;
+            if(second==-1){
+                second=59;
+                minute--;
+            }
+            if(minute==-1){
+                minute=59;
+                hour--;
+            }
+            if(hour==-1){
+                document.getElementById("demo1").innerHTML="BOOKING STARTED";
+                document.getElementById("b1").disabled = false;
+                return;
+            }
+            let seconds=('00'+second).slice(-2);
+                let minutes=('00'+minute).slice(-2);
+                let hours=('00'+hour).slice(-2);
+              document.getElementById("demo1").innerHTML=hours+":"+minutes+":"+seconds;
+        }, 1000);
+    </script>
+</body>
+</html>
